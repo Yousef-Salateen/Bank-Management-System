@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Bank-Management-System.Core\Bank-Management-System.Core.csproj" />
     <ProjectReference Include="..\Bank-Management-System.Security\Bank-Management-System.Security.csproj" />
-    <ProjectReference Include="..\Bank_Management_System.Core\Bank-Management-System.Core.csproj" />
   </ItemGroup>
 
 </Project>
