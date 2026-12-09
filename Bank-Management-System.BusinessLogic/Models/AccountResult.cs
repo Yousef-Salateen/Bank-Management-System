@@ -1,8 +1,5 @@
 ﻿using Bank_Management_System.BusinessLogic.Enums;
 using Bank_Management_System.Core.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Bank_Management_System.BusinessLogic.Models
 {

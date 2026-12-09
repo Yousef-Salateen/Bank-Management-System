@@ -8,11 +8,11 @@ namespace Bank_Management_System.BusinessLogic.Models
         public CustomerErrorCode Code { get; }
         public Customer? Value { get; }
         public bool IsSuccess
-        { 
-            get 
-            { 
-                return Code == CustomerErrorCode.Success; 
-            } 
+        {
+            get
+            {
+                return Code == CustomerErrorCode.Success;
+            }
         }
 
         private CustomerResult(CustomerErrorCode code, Customer? value)
@@ -22,8 +22,8 @@ namespace Bank_Management_System.BusinessLogic.Models
         }
 
         public static CustomerResult Ok(Customer value)
-        { 
-            return new(CustomerErrorCode.Success, value); 
+        {
+            return new(CustomerErrorCode.Success, value);
         }
 
         public static CustomerResult Ok()
@@ -32,8 +32,8 @@ namespace Bank_Management_System.BusinessLogic.Models
         }
 
         public static CustomerResult Fail(CustomerErrorCode code)
-        { 
-            return new(code, null); 
+        {
+            return new(code, null);
         }
     }
 }

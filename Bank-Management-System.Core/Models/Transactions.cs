@@ -11,9 +11,9 @@ namespace Bank_Management_System.Core.Models
 
         protected Transaction(decimal amount, Person creator, Account from)
         {
-            Amount    = amount;
+            Amount = amount;
             CreatorId = creator.Id;
-            SourceId  = from.Id;
+            SourceId = from.Id;
         }
     }
 
@@ -36,11 +36,11 @@ namespace Bank_Management_System.Core.Models
     public class Withdraw : Transaction
     {
         public override TransactionType Type
-        { 
-            get 
-            { 
-                return TransactionType.Withdraw; 
-            } 
+        {
+            get
+            {
+                return TransactionType.Withdraw;
+            }
         }
 
         public Withdraw(decimal amount, Person creator, Account from) : base(amount, creator, from)

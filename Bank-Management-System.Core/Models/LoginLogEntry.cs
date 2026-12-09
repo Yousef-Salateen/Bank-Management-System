@@ -8,8 +8,8 @@
         private LoginLogEntry(string? id, string? permissions, bool isSuccessful)
             : base(isSuccessful)
         {
-            Id           = id;
-            Permissions  = permissions;
+            Id = id;
+            Permissions = permissions;
         }
         public LoginLogEntry(DateTime timeStamp, string? id, string? permissions, bool isSuccessful)
             : base(timeStamp, isSuccessful)
@@ -22,10 +22,10 @@
             this(person.Id,
             person switch
             {
-                Customer   => "Customer",
+                Customer => "Customer",
                 Employee e => e.Permissions.ToString(),
-                _          => throw new ArgumentException("Unsupported login entry")
-            }, isSuccessful )
+                _ => throw new ArgumentException("Unsupported login entry")
+            }, isSuccessful)
         {
 
         }

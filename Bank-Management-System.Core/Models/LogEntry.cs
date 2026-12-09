@@ -7,7 +7,7 @@
 
         protected LogEntry(bool isSuccessful)
         {
-            TimeStamp    = DateTime.UtcNow;
+            TimeStamp = DateTime.UtcNow;
             IsSuccessful = isSuccessful;
         }
 

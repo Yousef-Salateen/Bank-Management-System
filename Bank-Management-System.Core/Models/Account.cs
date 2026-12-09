@@ -13,10 +13,10 @@
             ArgumentException.ThrowIfNullOrWhiteSpace(id);
             ArgumentException.ThrowIfNullOrWhiteSpace(ownerId);
             if (balance < 0) throw new ArgumentOutOfRangeException(nameof(balance));
-            Id       = id;
-            Pin      = pin;
-            OwnerId  = ownerId;
-            Balance  = balance;
+            Id = id;
+            Pin = pin;
+            OwnerId = ownerId;
+            Balance = balance;
             IsFrozen = isFrozen;
         }
 

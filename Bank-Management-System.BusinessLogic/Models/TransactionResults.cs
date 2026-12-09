@@ -116,7 +116,7 @@ namespace Bank_Management_System.Core.Models
                 return TransactionErrorCode.InvalidAmount;
             }
         }
-        public InvalidAmount(decimal amount) 
+        public InvalidAmount(decimal amount)
         {
             Amount = amount;
         }

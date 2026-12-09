@@ -9,8 +9,8 @@
 
         public Person(string name, string id, string? phone, string? email)
         {
-            Name  = name;
-            Id    = id;
+            Name = name;
+            Id = id;
             Phone = phone;
             Email = email;
         }

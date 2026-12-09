@@ -5,9 +5,9 @@
         public const int maxAccounts = 2;
         private readonly List<string> _accountIds = new();
         public IReadOnlyList<string> AccountIds
-        { 
-            get 
-            { 
+        {
+            get
+            {
                 return _accountIds;
             }
         }

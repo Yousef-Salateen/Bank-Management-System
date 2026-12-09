@@ -25,7 +25,7 @@ namespace Bank_Management_System.Security
 
         public Session(Person currentUser, Account? activeAccount)
         {
-            CurrentUser   = currentUser;
+            CurrentUser = currentUser;
             ActiveAccount = activeAccount;
         }
     }

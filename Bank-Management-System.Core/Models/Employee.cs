@@ -11,8 +11,8 @@ namespace Bank_Management_System.Core.Models
         public Employee(string name, string id, string? phone, string? email,
                 string userName, string password, EmployeePermission permissions) : base(name, id, phone, email)
         {
-            UserName    = userName;
-            Password    = password;
+            UserName = userName;
+            Password = password;
             Permissions = permissions;
         }
 
