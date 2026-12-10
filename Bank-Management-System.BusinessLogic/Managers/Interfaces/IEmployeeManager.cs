@@ -12,7 +12,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Interfaces
         IReadOnlyList<Employee> GetAllEmployees();
         EmployeeResult CreateEmployee(Session session, string name, string? phone, string? email,
                                       string userName, string password, EmployeePermission permissions);
-        EmployeeResult UpdateEmployee(Session session, string employeeId, string name, string? phone, string? email,
+        EmployeeResult UpdateEmployee(Session session, string? phone, string? email,
                                       string userName, string? newPassword, EmployeePermission permissions);
         EmployeeResult DeleteEmployee(Session session, string employeeId);
     }

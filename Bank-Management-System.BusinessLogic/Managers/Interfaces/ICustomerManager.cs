@@ -9,7 +9,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Interfaces
         Customer? GetCustomer(string customerId);
         IReadOnlyList<Customer> GetAllCustomers();
         CustomerResult CreateCustomer(Session session, string name, string? phone, string? email);
-        CustomerResult UpdateCustomer(Session session, string customerId, string name, string? phone, string? email);
+        CustomerResult UpdateCustomer(Session session, string? phone, string? email);
         CustomerResult DeleteCustomer(Session session, string customerId);
     }
 }

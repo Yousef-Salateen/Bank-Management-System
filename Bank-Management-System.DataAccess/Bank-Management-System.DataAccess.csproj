@@ -8,11 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Loaders\" />
-    <Folder Include="Loggers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Bank-Management-System.Core\Bank-Management-System.Core.csproj" />
   </ItemGroup>
 
