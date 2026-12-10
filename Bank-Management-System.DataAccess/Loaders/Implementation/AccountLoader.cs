@@ -30,7 +30,7 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
         }
 
         protected override string Serialize(Account entity)
-        {
+            {
             return $"{entity.Id}|{entity.Pin}|{entity.OwnerId}|{entity.Balance}|{entity.IsFrozen}";
         }
 
