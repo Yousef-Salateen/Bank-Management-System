@@ -1,9 +1,10 @@
 ﻿using Bank_Management_System.DataAccess.Loaders.Interfaces;
 using Bank_Management_System.Core.Models;
+using Bank_Management_System.Core.Models.Interfaces;
 
 namespace Bank_Management_System.DataAccess.Loaders.Implementation
 {
-    public class AccountLoader : FileLoader<Account>
+    public class AccountLoader : FileLoader<Account, IReadOnlyAccount>
     {
         public AccountLoader(string filePath) : base(filePath)
         {
@@ -14,7 +15,7 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
             return entity.Id;
         }
 
-        public override IReadOnlyList<Account> GetAll()
+        public override IReadOnlyList<IReadOnlyAccount> GetAll()
         {
             return Items.AsReadOnly();
         }
