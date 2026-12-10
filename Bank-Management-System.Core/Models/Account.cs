@@ -32,7 +32,7 @@
 
         public TransactionResult Withdraw(decimal amount)
         {
-            if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+            if (amount <= 0) return new InvalidAmount(amount);
             if (IsFrozen) return new FrozenAccount(Id);
             if (Balance < amount) return new InsufficientFunds(amount, Balance);
             Balance -= amount;
@@ -41,7 +41,7 @@
 
         public TransactionResult Deposit(decimal amount)
         {
-            if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+            if (amount <= 0) return new InvalidAmount(amount);
             if (IsFrozen) return new FrozenAccount(Id);
             Balance += amount;
             return new TransactionSuccess(Balance);

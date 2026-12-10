@@ -1,4 +1,4 @@
-﻿namespace Bank_Management_System.Core.Interfaces
+﻿namespace Bank_Management_System.DataAccess.Loggers.Interfaces
 {
     public interface ILogger<T>
     {
