@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Bank_Management_System.Core.Models.Interfaces
 {
-    internal interface IReadOnlyAccount
+    public interface IReadOnlyAccount
     {
         public string Id { get; }
         public string Pin { get; }

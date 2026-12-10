@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Bank_Management_System.Core.Models.Interfaces
 {
-    internal interface IReadOnlyEmployee : IReadOnlyPerson
+    public interface IReadOnlyEmployee : IReadOnlyPerson
     {
         public string UserName { get; }
         public string Password { get; }
