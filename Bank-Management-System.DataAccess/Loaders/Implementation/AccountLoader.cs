@@ -3,37 +3,41 @@ using Bank_Management_System.Core.Models;
 
 namespace Bank_Management_System.DataAccess.Loaders.Implementation
 {
-    internal class AccountLoader : ILoader<Account>
+    public class AccountLoader : FileLoader<Account>
     {
-        private readonly List<Account> _accounts = new();
+        public AccountLoader(string filePath) : base(filePath)
+        {
+        }
 
-        public Account? GetById(string id)
+        protected override string GetId(Account entity)
         {
-            return _accounts.FirstOrDefault(account => account.Id == id);
+            return entity.Id;
         }
-        public IReadOnlyList<Account> GetAll()
+
+        enum AccountFields
         {
-            return _accounts.ToList();
+            Id,
+            Pin,
+            OwnerId,
+            Balance,
+            IsFrozen,
+            Count // This will always be the last element to represent the number of fields
         }
-        public void Add(Account entity)
+
+        protected override string Serialize(Account entity)
         {
-            if(_accounts.Any(account => account.Id == entity.Id))
+            return $"{entity.Id}|{entity.Pin}|{entity.OwnerId}|{entity.Balance}|{entity.IsFrozen}";
+        }
+
+        protected override Account Deserialize(string line)
+        {
+            var parts = line.Split(Delimiter);
+            if(parts.Length != (int)AccountFields.Count)
             {
-                throw new InvalidOperationException($"Account with ID {entity.Id} already exists.");
+                throw new FormatException($"Invalid line format. Expected {AccountFields.Count} fields, but got {parts.Length}.");
             }
-            _accounts.Add(entity);
-        }
-        public void Update(Account entity)
-        {
-            var index = _accounts.FindIndex(account => account.Id == entity.Id);
-            if (index != -1)
-            {
-                _accounts[index] = entity;
-            }
-        }
-        public void Delete(Account entity)
-        {
-            _accounts.Remove(entity);
+            return new Account(parts[(int)AccountFields.Id], parts[(int)AccountFields.Pin], parts[(int)AccountFields.OwnerId],
+                      decimal.Parse(parts[(int)AccountFields.Balance]), bool.Parse(parts[(int)AccountFields.IsFrozen]));
         }
     }
 }
