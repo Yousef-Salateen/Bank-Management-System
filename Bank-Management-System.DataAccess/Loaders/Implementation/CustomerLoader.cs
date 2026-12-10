@@ -31,7 +31,13 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
             var parts = line.Split(Delimiter);
             if (parts.Length != (int)CustomerFields.Count)
                 throw new FormatException($"Invalid data format: {line}");
-            return new Customer(parts[(int)CustomerFields.Id], parts[(int)CustomerFields.Name], parts[(int)CustomerFields.Email], parts[(int)CustomerFields.Phone]);
+
+            string id = parts[(int)CustomerFields.Id];
+            string name = parts[(int)CustomerFields.Name];
+            string? email = string.IsNullOrEmpty(parts[(int)CustomerFields.Email]) ? null : parts[(int)CustomerFields.Email];
+            string? phone = string.IsNullOrEmpty(parts[(int)CustomerFields.Phone]) ? null : parts[(int)CustomerFields.Phone];
+
+            return new Customer(name, id, phone, email);
         }
         public override IReadOnlyList<IReadOnlyCustomer> GetAll()
         {

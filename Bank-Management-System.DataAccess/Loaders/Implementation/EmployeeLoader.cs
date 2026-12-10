@@ -34,9 +34,17 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
             var parts = line.Split(Delimiter);
             if (parts.Length != (int)EmployeeFields.Count)
                 throw new FormatException($"Invalid data format: {line}");
-            return new Employee(parts[(int)EmployeeFields.Id], parts[(int)EmployeeFields.Name], parts[(int)EmployeeFields.UserName], 
-                parts[(int)EmployeeFields.Password], parts[(int)EmployeeFields.Email], parts[(int)EmployeeFields.Phone], 
-                (EmployeePermission)(int.Parse(parts[(int)EmployeeFields.Permissions])));
+
+            string id = parts[(int)EmployeeFields.Id];
+            string name = parts[(int)EmployeeFields.Name];
+            string userName = parts[(int)EmployeeFields.UserName];
+            string password = parts[(int)EmployeeFields.Password];
+            string? email = string.IsNullOrEmpty(parts[(int)EmployeeFields.Email]) ? null : parts[(int)EmployeeFields.Email];
+            string? phone = string.IsNullOrEmpty(parts[(int)EmployeeFields.Phone]) ? null : parts[(int)EmployeeFields.Phone];
+
+            EmployeePermission permissions = Enum.Parse<EmployeePermission>(parts[(int)EmployeeFields.Permissions]);
+
+            return new Employee(name, id, phone, email, userName, password, permissions);
         }
         public override IReadOnlyList<IReadOnlyEmployee> GetAll()
         {

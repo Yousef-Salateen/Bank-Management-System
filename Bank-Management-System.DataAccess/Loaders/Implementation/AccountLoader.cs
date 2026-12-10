@@ -31,7 +31,7 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
         }
 
         protected override string Serialize(Account entity)
-            {
+        {
             return $"{entity.Id}|{entity.Pin}|{entity.OwnerId}|{entity.Balance}|{entity.IsFrozen}";
         }
 
@@ -42,8 +42,14 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
             {
                 throw new FormatException($"Invalid line format. Expected {AccountFields.Count} fields, but got {parts.Length}.");
             }
-            return new Account(parts[(int)AccountFields.Id], parts[(int)AccountFields.Pin], parts[(int)AccountFields.OwnerId],
-                      decimal.Parse(parts[(int)AccountFields.Balance]), bool.Parse(parts[(int)AccountFields.IsFrozen]));
+
+            string id = parts[(int)AccountFields.Id];
+            string pin = parts[(int)AccountFields.Pin];
+            string ownerId = parts[(int)AccountFields.OwnerId];
+            decimal balance = decimal.Parse(parts[(int)AccountFields.Balance]);
+            bool isFrozen = bool.Parse(parts[(int)AccountFields.IsFrozen]);
+
+            return new Account(id, pin, ownerId, balance, isFrozen);
         }
     }
 }
