@@ -57,7 +57,7 @@ namespace Bank_Management_System.DataAccess.Loggers.Implementation
             string creatorId = parts[(int)TransactionLogFields.CreatorId];
             string sourceId = parts[(int)TransactionLogFields.SourceId];
             string? targetId = string.IsNullOrEmpty(parts[(int)TransactionLogFields.TargetId]) ? null : parts[(int)TransactionLogFields.TargetId];
-            decimal amount = decimal.Parse(parts[(int)TransactionLogFields.Amount], CultureInfo.InvariantCulture);
+            decimal amount = decimal.Parse(parts[(int)TransactionLogFields.Amount]);
             bool isSuccessful = bool.Parse(parts[(int)TransactionLogFields.IsSuccessful]);
             TransactionErrorCode code = Enum.Parse<TransactionErrorCode>(parts[(int)TransactionLogFields.Code]);
 

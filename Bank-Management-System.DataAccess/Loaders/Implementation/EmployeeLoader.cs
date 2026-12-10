@@ -1,13 +1,21 @@
 ﻿using Bank_Management_System.Core.Enums;
 using Bank_Management_System.Core.Models;
 using Bank_Management_System.Core.Models.Interfaces;
+using Bank_Management_System.DataAccess.Loaders.Interfaces;
+
 namespace Bank_Management_System.DataAccess.Loaders.Implementation
 {
-    public class EmployeeLoader : FileLoader<Employee, IReadOnlyEmployee>
+    public class EmployeeLoader : FileLoader<Employee, IReadOnlyEmployee>, IEmployeeLoader
     {
         public EmployeeLoader(string filePath) : base(filePath)
         {
         }
+
+        public Employee? GetByUserName(string userName)
+        {
+            return Items.FirstOrDefault(e => e.UserName.Equals(userName, StringComparison.OrdinalIgnoreCase));
+        }
+
         protected override string GetId(Employee entity)
         {
             return entity.Id;
