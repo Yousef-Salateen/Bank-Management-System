@@ -2,6 +2,7 @@
 {
     public interface ILoader<T>
     {
+        const string delimiter = "|";
         T? GetById(string id);
         IReadOnlyList<T> GetAll();
         void Add(T entity);

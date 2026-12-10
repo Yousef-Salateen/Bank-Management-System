@@ -12,7 +12,7 @@
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(id);
             ArgumentException.ThrowIfNullOrWhiteSpace(ownerId);
-            if (balance < 0) throw new ArgumentOutOfRangeException(nameof(balance));
+            ArgumentOutOfRangeException.ThrowIfNegative(balance, nameof(balance));
             Id = id;
             Pin = pin;
             OwnerId = ownerId;
