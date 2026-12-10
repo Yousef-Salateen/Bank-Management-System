@@ -1,6 +1,8 @@
-﻿namespace Bank_Management_System.Core.Models
+﻿using Bank_Management_System.Core.Models.Interfaces;
+
+namespace Bank_Management_System.Core.Models
 {
-    public class Account
+    public class Account : IReadOnlyAccount
     {
         public string Id { get; }
         public string Pin { get; private set; }

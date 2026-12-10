@@ -1,6 +1,8 @@
-﻿namespace Bank_Management_System.Core.Models
+﻿using Bank_Management_System.Core.Models.Interfaces;
+
+namespace Bank_Management_System.Core.Models
 {
-    public abstract class Person
+    public abstract class Person : IReadOnlyPerson
     {
         public string Name { get; }
         public string Id { get; }
