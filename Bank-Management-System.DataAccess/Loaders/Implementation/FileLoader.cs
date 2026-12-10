@@ -4,7 +4,7 @@ using System.ComponentModel;
 
 namespace Bank_Management_System.DataAccess.Loaders.Implementation
 {
-    public abstract class FileLoader<T> : ILoader<T>
+    public abstract class FileLoader<T, TReadOnly> : ILoader<T, TReadOnly>
     {
         protected const string Delimiter = "|";
 
@@ -21,7 +21,7 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
         protected abstract string GetId(T entity);
         protected abstract string Serialize(T entity);
         protected abstract T Deserialize(string line);
-        public abstract IReadOnlyList<T> GetAll();
+        public abstract IReadOnlyList<TReadOnly> GetAll();
 
         public T? GetById(string id)
         {
