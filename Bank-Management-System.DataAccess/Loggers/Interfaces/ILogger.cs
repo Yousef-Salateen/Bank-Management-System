@@ -3,6 +3,7 @@
     public interface ILogger<T>
     {
         void Log(T entry);
-        List<T> ReadHistoryOf(string id);
+        IReadOnlyList<T> ReadHistoryOf(string id);
+        IReadOnlyList<T> ReadAll();
     }
 }
