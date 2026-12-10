@@ -14,6 +14,11 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
             return entity.Id;
         }
 
+        public override IReadOnlyList<Account> GetAll()
+        {
+            return Items.AsReadOnly();
+        }
+
         enum AccountFields
         {
             Id,

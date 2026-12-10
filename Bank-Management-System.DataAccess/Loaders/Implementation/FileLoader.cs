@@ -21,15 +21,11 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
         protected abstract string GetId(T entity);
         protected abstract string Serialize(T entity);
         protected abstract T Deserialize(string line);
+        public abstract IReadOnlyList<T> GetAll();
 
         public T? GetById(string id)
         {
             return Items.FirstOrDefault(item => GetId(item) == id);
-        }
-
-        public IReadOnlyList<T> GetAll()
-        {
-            return Items.AsReadOnly();
         }
 
         public void Add(T entity)
@@ -38,25 +34,28 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
             SaveToDisk();
         }
 
-        public void Update(T entity)
+        public bool Update(T entity)
         {
             string targetId = GetId(entity);
             int index = Items.FindIndex(item => GetId(item) == targetId);
 
             if (index == -1)
-                throw new KeyNotFoundException($"Entity with ID '{targetId}' was not found.");
+                return false;
 
             Items[index] = entity;
             SaveToDisk();
+            return true;
         }
 
-        public void Delete(T entity)
+        public bool Delete(T entity)
         {
             string targetId = GetId(entity);
             int removed = Items.RemoveAll(item => GetId(item) == targetId);
 
             if (removed > 0)
                 SaveToDisk();
+
+            return removed > 0;
         }
 
         private void EnsureFileExists()
