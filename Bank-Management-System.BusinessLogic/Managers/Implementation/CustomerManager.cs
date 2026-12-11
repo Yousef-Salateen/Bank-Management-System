@@ -41,7 +41,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public CustomerResult CreateCustomer(Session session, string name, string? phone, string? email)
         {
-            if (IsAuthorized(session, EmployeePermission.AddCustomer))
+            if (NotAuthorized(session, EmployeePermission.AddCustomer))
                 return CustomerResult.Fail(CustomerErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(name) || ContainsDelimiter(name) ||
@@ -63,7 +63,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public CustomerResult UpdateCustomer(Session session, string customerId, string? phone, string? email)
         {
-            if (IsAuthorized(session, EmployeePermission.EditCustomer))
+            if (NotAuthorized(session, EmployeePermission.EditCustomer))
                 return CustomerResult.Fail(CustomerErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(customerId) ||
@@ -85,7 +85,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public CustomerResult DeleteCustomer(Session session, string customerId)
         {
-            if (IsAuthorized(session, EmployeePermission.DeleteCustomer))
+            if (NotAuthorized(session, EmployeePermission.DeleteCustomer))
                 return CustomerResult.Fail(CustomerErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(customerId))
@@ -103,7 +103,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
             return CustomerResult.Ok();
         }
 
-        private static bool IsAuthorized(Session? session, EmployeePermission permission)
+        private static bool NotAuthorized(Session? session, EmployeePermission permission)
         {
             return session is null || !session.IsActive || session?.CurrentUser is not Employee emp || !emp.Has(permission);
         }

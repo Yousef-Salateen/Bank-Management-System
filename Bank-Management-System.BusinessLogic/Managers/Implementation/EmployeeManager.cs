@@ -50,7 +50,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
             string password,
             EmployeePermission permissions)
         {
-            if (IsAuthorized(session, EmployeePermission.All))
+            if (NotAuthorized(session, EmployeePermission.All))
                 return EmployeeResult.Fail(EmployeeErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(name) ||
@@ -92,7 +92,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
             string? newPassword,
             EmployeePermission permissions)
         {
-            if (IsAuthorized(session, EmployeePermission.All))
+            if (NotAuthorized(session, EmployeePermission.All))
                 return EmployeeResult.Fail(EmployeeErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(employeeId) ||
@@ -129,7 +129,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public EmployeeResult DeleteEmployee(Session session, string employeeId)
         {
-            if (IsAuthorized(session, EmployeePermission.All))
+            if (NotAuthorized(session, EmployeePermission.All))
                 return EmployeeResult.Fail(EmployeeErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(employeeId))
@@ -146,7 +146,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
             return EmployeeResult.Ok();
         }
 
-        private static bool IsAuthorized(Session? session, EmployeePermission permission)
+        private static bool NotAuthorized(Session? session, EmployeePermission permission)
         {
             return session is null || !session.IsActive || session?.CurrentUser is not Employee emp || !emp.Has(permission);
         }

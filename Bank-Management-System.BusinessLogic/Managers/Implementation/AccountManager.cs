@@ -47,7 +47,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public AccountResult OpenAccount(Session session, string customerId, string pin)
         {
-            if (IsAuthorized(session, EmployeePermission.OpenAccount))
+            if (NotAuthorized(session, EmployeePermission.OpenAccount))
                 return AccountResult.Fail(AccountErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(customerId) ||
@@ -74,7 +74,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public AccountResult Freeze(Session session, string accountId)
         {
-            if (IsAuthorized(session, EmployeePermission.FreezeAccount))
+            if (NotAuthorized(session, EmployeePermission.FreezeAccount))
                 return AccountResult.Fail(AccountErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(accountId))
@@ -93,7 +93,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public AccountResult Unfreeze(Session session, string accountId)
         {
-            if (IsAuthorized(session, EmployeePermission.FreezeAccount))
+            if (NotAuthorized(session, EmployeePermission.FreezeAccount))
                 return AccountResult.Fail(AccountErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(accountId))
@@ -112,7 +112,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         public AccountResult DeleteAccount(Session session, string accountId)
         {
-            if (IsAuthorized(session, EmployeePermission.DeleteAccount))
+            if (NotAuthorized(session, EmployeePermission.DeleteAccount))
                 return AccountResult.Fail(AccountErrorCode.Unauthorized);
 
             if (string.IsNullOrWhiteSpace(accountId))
@@ -129,7 +129,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
             return AccountResult.Ok();
         }
 
-        private static bool IsAuthorized(Session? session, EmployeePermission permission)
+        private static bool NotAuthorized(Session? session, EmployeePermission permission)
         {
             return session is null || !session.IsActive || session?.CurrentUser is not Employee emp || !emp.Has(permission);
         }
