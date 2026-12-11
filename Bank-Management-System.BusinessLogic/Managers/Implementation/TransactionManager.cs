@@ -5,6 +5,7 @@ using Bank_Management_System.Core.Models.Interfaces;
 using Bank_Management_System.DataAccess.Loaders.Interfaces;
 using Bank_Management_System.DataAccess.Loggers.Interfaces;
 using Bank_Management_System.Security.Models;
+using System.Security;
 
 namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 {
@@ -140,7 +141,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         private static bool IsAuthorized(Session? session, string accountId, EmployeePermission required)
         {
-            if (session is null)
+            if (session is null || !session.IsActive)
                 return false;
 
             if (session.CurrentUser is Employee emp)

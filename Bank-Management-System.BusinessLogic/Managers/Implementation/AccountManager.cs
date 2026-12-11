@@ -131,7 +131,7 @@ namespace Bank_Management_System.BusinessLogic.Managers.Implementation
 
         private static bool IsAuthorized(Session? session, EmployeePermission permission)
         {
-            return session?.CurrentUser is not Employee emp || !emp.Has(permission);
+            return session is null || !session.IsActive || session?.CurrentUser is not Employee emp || !emp.Has(permission);
         }
     }
 }

@@ -15,7 +15,7 @@ namespace Bank_Management_System.Security.Models
             ActiveAccount = activeAccount;
         }
 
-        public void Clear()
+        internal void Clear()
         {
             IsActive = false;
             ActiveAccount = null;
