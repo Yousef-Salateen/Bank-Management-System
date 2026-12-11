@@ -1,10 +1,10 @@
-﻿using Bank_Management_System.Security.Enums;
-using Bank_Management_System.Security.Managers.Interfaces;
-using Bank_Management_System.Security.Models;
-using Bank_Management_System.Core.Models;
+﻿using Bank_Management_System.Core.Models;
 using Bank_Management_System.Core.Models.Interfaces;
 using Bank_Management_System.DataAccess.Loaders.Interfaces;
 using Bank_Management_System.DataAccess.Loggers.Interfaces;
+using Bank_Management_System.Security.Enums;
+using Bank_Management_System.Security.Managers.Interfaces;
+using Bank_Management_System.Security.Models;
 
 namespace Bank_Management_System.Security.Managers.Implementation
 {

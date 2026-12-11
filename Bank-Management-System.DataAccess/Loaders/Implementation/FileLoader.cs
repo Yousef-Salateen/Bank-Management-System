@@ -1,6 +1,4 @@
-﻿using Bank_Management_System.Core.Models;
-using Bank_Management_System.DataAccess.Loaders.Interfaces;
-using System.ComponentModel;
+﻿using Bank_Management_System.DataAccess.Loaders.Interfaces;
 
 namespace Bank_Management_System.DataAccess.Loaders.Implementation
 {

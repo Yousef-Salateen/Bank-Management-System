@@ -1,7 +1,7 @@
-﻿using System.Globalization;
-using Bank_Management_System.Core.Enums;
+﻿using Bank_Management_System.Core.Enums;
 using Bank_Management_System.Core.Models;
 using Bank_Management_System.DataAccess.Loggers.Interfaces;
+using System.Globalization;
 
 namespace Bank_Management_System.DataAccess.Loggers.Implementation
 {

@@ -1,6 +1,5 @@
 ﻿using Bank_Management_System.Core.Enums;
 using Bank_Management_System.Core.Models.Interfaces;
-using System.Net.NetworkInformation;
 
 namespace Bank_Management_System.Core.Models
 {

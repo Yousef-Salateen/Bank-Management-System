@@ -1,5 +1,4 @@
-﻿using Bank_Management_System.DataAccess.Loaders.Interfaces;
-using Bank_Management_System.Core.Models;
+﻿using Bank_Management_System.Core.Models;
 using Bank_Management_System.Core.Models.Interfaces;
 
 namespace Bank_Management_System.DataAccess.Loaders.Implementation
@@ -38,7 +37,7 @@ namespace Bank_Management_System.DataAccess.Loaders.Implementation
         protected override Account Deserialize(string line)
         {
             var parts = line.Split(Delimiter);
-            if(parts.Length != (int)AccountFields.Count)
+            if (parts.Length != (int)AccountFields.Count)
             {
                 throw new FormatException($"Invalid line format. Expected {AccountFields.Count} fields, but got {parts.Length}.");
             }
