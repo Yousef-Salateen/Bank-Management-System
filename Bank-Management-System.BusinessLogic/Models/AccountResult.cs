@@ -1,5 +1,4 @@
 ﻿using Bank_Management_System.BusinessLogic.Enums;
-using Bank_Management_System.Core.Models;
 using Bank_Management_System.Core.Models.Interfaces;
 
 namespace Bank_Management_System.BusinessLogic.Models
